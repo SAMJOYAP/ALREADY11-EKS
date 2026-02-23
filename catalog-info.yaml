@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: "ALREADY11-EKS"
+  description: EKS cluster - ALREADY11-EKS
+  annotations:
+    github.com/project-slug: /ALREADY11-EKS
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - terraform
+    - eks
+    - kubernetes
+    - aws
+spec:
+  type: infrastructure
+  lifecycle: dev
+  owner: SAMJOYAP
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: "ALREADY11-EKS-cluster"
+  description: EKS Kubernetes cluster (ALREADY11-EKS) in ap-northeast-2
+  tags:
+    - eks
+    - kubernetes
+    - aws
+spec:
+  type: kubernetes-cluster
+  owner: SAMJOYAP
+  dependencyOf:
+    - component:ALREADY11-EKS
